@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f3f4f6;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        p {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section>
+        <div class="login-box">
+
+            <h2>Login</h2>
+
+            <form id="loginForm">
+
+                <input type="text" id="username" placeholder="Username">
+
+                <input type="password" id="password" placeholder="Password">
+
+                <button type="submit">Login</button>
+
+                <p id="message"></p>
+
+            </form>
+
+        </div>
+    </section>
+
+    <script>
+
+
+        document.getElementById("loginForm")
+            .addEventListener("submit", function (e) {
+                data = [
+                    {
+                        username : "admin" ,
+                        password : "12345"
+                    },
+                    {
+                        username: "warung",
+                        password: "warung" 
+                    },
+                    {
+                        username: "investor",
+                        password: "investor"
+                    }
+                ]
+                e.preventDefault();
+
+                let username = document.getElementById("username").value;
+                let password = document.getElementById("password").value;
+                let message = document.getElementById("message");
+                data.forEach(element => {
+                    if (username === element.username && password === element.password) {
+
+                        message.style.color = "green";
+                        message.innerHTML = "Login berhasil!";
+
+                        setTimeout(() => {
+                            window.location.href = "../user.html";
+                        }, 1000);
+
+                    }
+                });
+            });
+
+    </script>
+
+</body>
+
+</html>
